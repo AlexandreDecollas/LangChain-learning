@@ -47,6 +47,7 @@ class ChatRequest(BaseModel):
     messages: List[ChatMessage]
     stream: bool = False
 
+
 @app.post("/chat")
 async def chat(request: ChatRequest):
     """
@@ -94,7 +95,19 @@ async def chat(request: ChatRequest):
     else:
         # ─── Réponse complète ─────────────────────────────────
         try:
-            response = await chain.ainvoke({"question": question, "history": history})
+            if "[REQ]" in question:
+                print("Generate SQL Request")
+                response = await chain.ainvoke({"question": f"""
+            Tu es un analyste SQL expert. Écris une requête SQL PostgreSQL pour : "{question }"
+            Tables disponibles : patients, consultations, diagnostics.
+            Retourne UNIQUEMENT la requête SQL.
+            """, "history": history})
+                return {"response": response}
+            if "[EXEC REQ]" == question:
+                print("Execute SQL Request")
+                exec_result = "XXXXXXXXX RESULT OF THE SQL QUERY XXXXXXXX"
+                return {"response": exec_result}
+            response = await chain.ainvoke({"question": {question }, "history": history})
             return {"response": response}
         except Exception as e:
             raise HTTPException(status_code=500, detail=str(e))
