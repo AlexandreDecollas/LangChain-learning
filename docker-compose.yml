@@ -40,5 +40,22 @@ services:
     #       cpus: '2.0'
     #       memory: 4G
 
-#volumes:
-#  open-webui-data:
+  ollama:
+      image: ollama/ollama:latest
+      container_name: ollama
+      restart: unless-stopped
+      ports:
+        - "11434:11434"
+      volumes:
+        - ollama-data:/root/.ollama
+      environment:
+        - OLLAMA_HOST=0.0.0.0
+        # - OLLAMA_DEBUG=1               # décommente si tu veux plus de logs
+        # - OLLAMA_NUM_PARALLEL=4        # ajuste selon ton CPU
+      # Pas de GPU → inutile de mettre deploy ou devices
+
+      # Optionnel : limite la RAM si tu as peu de mémoire unifiée
+      # mem_limit: 10g
+
+volumes:
+  ollama-data:

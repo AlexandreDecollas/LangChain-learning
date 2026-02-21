@@ -1,0 +1,75 @@
+
+# curl -X POST http://localhost:8001/chat
+#  -H "Content-Type: application/json"
+#  -d '{
+#    "messages": [
+#      {
+#        "role": "user",
+#        "content": "Quelles sont les dernières études sur le traitement du diabète type 2 chez les patients âgés ?"
+#      }
+#    ],
+#    "stream": false
+#  }'
+POST http://localhost:8001/chat
+Content-Type: application/json
+
+{
+  "messages": [
+    {
+      "role": "user",
+      "content": "Quelles sont les dernières études sur le traitement du diabète type 2 chez les patients âgés ?"
+    }
+  ],
+  "stream": false
+}
+
+###
+
+POST http://localhost:8001/chat
+Content-Type: application/json
+
+{
+  "messages": [
+    {
+      "role": "user",
+      "content": "Je m'intéresse au diabète chez les personnes âgées"
+    },
+    {
+      "role": "assistant",
+      "content": "D’accord, c’est un sujet important. Tu veux des infos sur les traitements, les stats ou autre chose ?"
+    },
+    {
+      "role": "user",
+      "content": "Quelles sont les dernières études sur le traitement du diabète type 2 chez les patients âgés ?"
+    }
+  ],
+  "stream": false
+}
+###
+
+POST http://localhost:8001/chat
+Content-Type: application/json
+
+{
+  "messages": [
+    {
+      "role": "user",
+      "content": "Dernières études traitement diabète type 2 patients âgés"
+    }
+  ],
+  "stream": false
+}
+###
+
+POST http://localhost:8001/chat
+Content-Type: application/json
+
+{
+  "messages": [
+    {
+      "role": "user",
+      "content": "latest studies type 2 diabetes treatment elderly patients 2025"
+    }
+  ],
+  "stream": false
+}
