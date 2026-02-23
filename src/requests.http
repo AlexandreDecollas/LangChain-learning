@@ -57,7 +57,7 @@ Content-Type: application/json
       "content": "Dernières études traitement diabète type 2 patients âgés"
     }
   ],
-  "stream": false
+  "stream": true
 }
 ###
 
