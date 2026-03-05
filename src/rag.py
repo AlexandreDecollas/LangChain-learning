@@ -1,3 +1,5 @@
+import os
+
 import streamlit as st
 from pathlib import Path
 
@@ -14,7 +16,7 @@ from langchain_community.vectorstores import FAISS
 # ===================== CONFIG LLM & EMBEDDINGS =====================
 llm = ChatOllama(
     model="qwen3-coder-next",
-    base_url="http://192.168.1.45:11434",
+    base_url=os.getenv("MODEL_URL", "http://192.168.1.45:11434"),
     temperature=0.0,
     # num_ctx=16384,               # augmente si le contexte est trop court
     # timeout=180,
